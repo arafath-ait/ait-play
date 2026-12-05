@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZCB4FLWWTK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZCB4FLWWTK');
+  </script>
+
+  <meta name="google-site-verification" content="BC72PoBTqX5w4xESU5r_xAYm2DoteZywncXXioMaHjA" />
+
+  <title>AIT Play - Free Online Games & Websites</title>
+  <meta name="description" content="Play free online games and explore websites on AIT Play. Created by AIT.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/arafath-ait/ait-play/main/IMG_3190.jpeg">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-color: #f8fafc;
+      --accent-color: #38bdf8;
+      --border-color: #334155;
+    }
+    body.light-theme {
+      --bg-color: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-color: #0f172a;
+      --accent-color: #0284c7;
+      --border-color: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text-color); min-height: 100vh; padding-bottom: 85px; }
+
+    @keyframes iframeFadeIn {
+      0% { opacity: 0; transform: scale(0.97); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .smooth-iframe { animation: iframeFadeIn 0.45s ease forwards; }
+
+    #splashScreen {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: var(--bg-color); display: flex; flex-direction: column;
+      justify-content: center; align-items: center; z-index: 9999;
+      animation: fadeOut 0.5s ease 1s forwards;
+    }
+    .splash-logo {
+      width: 76px; height: 76px; border-radius: 16px; object-fit: cover;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    }
+    @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; background: var(--card-bg); border-bottom: 2px solid var(--border-color);
+      position: sticky; top: 0; z-index: 100; gap: 6px;
+    }
+    .logo-container { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+    .logo-img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; }
+    .logo-text { font-size: 17px; font-weight: 800; color: var(--accent-color); letter-spacing: 0.4px; }
+
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .bulb-btn { font-size: 15px; cursor: pointer; background: none; border: none; color: #94a3b8; padding: 3px; }
+    .bulb-btn.active { color: #facc15; filter: drop-shadow(0 0 8px #facc15); }
+
+    .visitor-badge {
+      font-size: 10px; font-weight: bold; background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-color); padding: 3px 7px; border-radius: 10px; border: 1px solid var(--border-color);
+    }
+
+    .api-nav-btn { background: linear-gradient(135deg, #10b981, #3b82f6); color: #fff; border: none; padding: 6px 11px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 11px; }
+    .create-nav-btn { background: #3b82f6; color: #fff; border: none; padding: 6px 9px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 11px; }
+    .download-nav-btn { background: #a855f7; color: #fff; border: none; padding: 6px 8px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 11px; display: flex; align-items: center; justify-content: center; width: 26px; }
+
+    .category-tabs {
+      max-width: 820px; margin: 12px auto 0 auto; padding: 0 15px;
+      display: flex; gap: 8px; align-items: center;
+    }
+    .cat-btn {
+      padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border-color);
+      background: var(--card-bg); color: var(--text-color); font-size: 12px; font-weight: bold;
+      cursor: pointer;
+    }
+    .cat-btn.active { background: var(--accent-color); color: #fff; border-color: var(--accent-color); }
+
+    .controls-container { max-width: 820px; margin: 10px auto; padding: 0 15px; display: flex; gap: 10px; align-items: center; }
+    .search-box { flex: 1; padding: 10px 15px; border-radius: 20px; border: 2px solid var(--border-color); background: var(--card-bg); color: var(--text-color); font-size: 15px; outline: none; }
+    .random-btn {
+      background: var(--card-bg); border: 2px solid var(--border-color); color: var(--accent-color);
+      width: 44px; height: 44px; border-radius: 50%; font-size: 16px; cursor: pointer;
+      display: flex; justify-content: center; align-items: center;
+    }
+
+    .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; max-width: 1000px; margin: 15px auto; padding: 0 15px; }
+
+    .game-card {
+      background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px;
+      padding: 12px; text-align: center; display: flex; flex-direction: column; align-items: center;
+      position: relative;
+    }
+    .game-card.star-game { border: 2px solid #f59e0b; }
+    .star-badge { position: absolute; top: 8px; left: 10px; color: #f59e0b; font-size: 14px; }
+    .type-pill {
+      font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.15); color: var(--accent-color); margin-bottom: 6px;
+    }
+    .type-pill.website-pill { background: rgba(168, 85, 247, 0.18); color: #c084fc; }
+
+    .card-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-color), #6366f1);
+      color: #fff; display: flex; justify-content: center; align-items: center;
+      font-size: 22px; margin: 4px 0 8px 0;
+    }
+    .card-icon.website-icon { background: linear-gradient(135deg, #a855f7, #ec4899); }
+
+    .menu-dots {
+      position: absolute; top: 8px; right: 10px; cursor: pointer; font-size: 16px;
+      color: var(--text-color); padding: 3px 6px; border-radius: 50%; opacity: 0.8;
+    }
+    .dropdown-menu {
+      display: none; position: absolute; top: 30px; right: 8px; background: var(--card-bg);
+      border: 1px solid var(--border-color); border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 50; width: 140px; overflow: hidden; text-align: left;
+    }
+    .dropdown-menu.show { display: block; }
+    .dropdown-item {
+      padding: 8px 10px; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 6px; color: var(--text-color);
+    }
+    .dropdown-item:hover { background: var(--border-color); }
+
+    .game-title { font-weight: bold; margin-bottom: 10px; font-size: 13px; word-break: break-word; }
+    .play-btn { background: var(--accent-color); color: #fff; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; font-size: 12px; margin-top: auto; }
+
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 1000; }
+    .modal-content { background: var(--card-bg); padding: 20px; border-radius: 12px; width: 92%; max-width: 520px; position: relative; max-height: 90vh; overflow-y: auto; }
+    .game-player-content { background: var(--bg-color); width: 100vw; height: 100vh; position: fixed; top: 0; left: 0; display: flex; flex-direction: column; overflow: hidden; z-index: 3000; }
+    .close-btn { position: absolute; right: 20px; top: 15px; font-size: 24px; cursor: pointer; color: #fff; z-index: 9999; background: rgba(0,0,0,0.6); width: 42px; height: 42px; display: flex; justify-content: center; align-items: center; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); }
+
+    .modal-content input, .modal-content textarea { width: 100%; margin: 6px 0; padding: 9px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 13px; }
+    #gameFrame { width: 100%; height: 100%; border: none; background: #ffffff; flex: 1; }
+
+    .api-key-box {
+      display: none; margin-top: 12px; padding: 12px; border-radius: 8px;
+      background: var(--bg-color); border: 1px solid #10b981;
+    }
+    .api-key-code {
+      font-family: monospace; background: #020617; color: #34d399;
+      padding: 8px 10px; border-radius: 6px; word-break: break-all; font-size: 12px; margin: 6px 0;
+    }
+    .mini-btn { border: none; border-radius: 6px; padding: 6px 11px; font-size: 12px; font-weight: bold; cursor: pointer; color: #fff; }
+
+    .loading-container { display: flex; flex-direction: column; justify-content: center; align-items: center; grid-column: 1 / -1; padding: 30px; color: #94a3b8; font-size: 13px; gap: 8px; }
+    .spinner { width: 35px; height: 35px; border: 4px solid var(--border-color); border-top: 4px solid var(--accent-color); border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    #offlineScreen {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: var(--bg-color); z-index: 99999; flex-direction: column; justify-content: flex-start; align-items: center; text-align: center; padding: 20px; overflow-y: auto;
+    }
+    .offline-games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; width: 100%; max-width: 800px; padding-bottom: 30px; }
+
+    #downloadToast {
+      position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%);
+      background: #22c55e; color: #fff; padding: 10px 20px; border-radius: 25px;
+      font-weight: bold; font-size: 13px; z-index: 10000; display: none; align-items: center; gap: 6px;
+    }
+
+    .whatsapp-btn {
+      position: fixed; bottom: 15px; right: 15px; background-color: #25d366; color: #fff;
+      border-radius: 50%; width: 50px; height: 50px; display: flex; justify-content: center; align-items: center;
+      font-size: 26px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); z-index: 999; text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="splashScreen">
+    <img src="https://raw.githubusercontent.com/arafath-ait/ait-play/main/IMG_3190.jpeg" alt="Logo" class="splash-logo">
+  </div>
+
+  <div id="offlineScreen">
+    <h1 style="color:#ef4444; font-size:22px; margin-top:20px;"><i class="fa-solid fa-wifi-slash"></i> You are Offline</h1>
+    <p style="color:#94a3b8; margin-bottom:20px; font-size:13px;">Play your downloaded games & websites offline!</p>
+    <div class="offline-games-grid" id="offlineGamesContainer"></div>
+  </div>
+
+  <div id="downloadToast">
+    <i class="fa-solid fa-circle-check"></i> <span id="toastMsg">Done!</span>
+  </div>
+
+  <header>
+    <div class="logo-container" id="adminLogo">
+      <img src="https://raw.githubusercontent.com/arafath-ait/ait-play/main/IMG_3190.jpeg" alt="AIT PLAY Logo" class="logo-img">
+      <span class="logo-text">AIT PLAY</span>
+    </div>
+    <div class="header-actions">
+      <div class="visitor-badge" id="visitorCount">Items: ...</div>
+      <button class="bulb-btn" id="themeBtn" title="Toggle Theme"><i class="fa-solid fa-lightbulb"></i></button>
+      <button class="api-nav-btn" id="openApiModalBtn"><i class="fa-solid fa-key"></i> API</button>
+      <button class="download-nav-btn" id="openDownloadsModal" title="Downloads">D</button>
+      <button class="create-nav-btn" id="openCreateGameModal">+ Create</button>
+    </div>
+  </header>
+
+  <div class="category-tabs">
+    <button class="cat-btn active" data-cat="all" id="tabAll">All</button>
+    <button class="cat-btn" data-cat="game" id="tabGame">Game</button>
+    <button class="cat-btn" data-cat="website" id="tabWebsite">Website</button>
+  </div>
+
+  <!-- API Key Modal (Code: 2012) -->
+  <div class="modal" id="apiModal">
+    <div class="modal-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid var(--border-color); padding-bottom:8px;">
+        <h3 style="color:#10b981; font-size:16px;"><i class="fa-solid fa-key"></i> AIT Python AI API Access</h3>
+        <span class="close-btn" id="closeApiModalBtn" style="position:static; width:32px; height:32px; font-size:18px;">&times;</span>
+      </div>
+
+      <label style="font-size:12px; color:#94a3b8;">Enter API Access Code (2012):</label>
+      <div style="display:flex; gap:8px; margin-top:6px;">
+        <input type="password" id="apiCodeInput" placeholder="Enter code..." maxlength="10" style="flex:1; margin:0; padding:9px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-color); color:var(--text-color);">
+        <button class="mini-btn" style="background:#10b981;" id="unlockApiKeyBtn">Get Key</button>
+      </div>
+
+      <div class="api-key-box" id="apiKeyResultBox">
+        <div style="font-size:12px; font-weight:bold; color:#10b981;">Python AI API Key Unlocked:</div>
+        <div class="api-key-code" id="generatedApiKeyText"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="mini-btn" style="background:#3b82f6;" id="copyApiKeyBtn"><i class="fa-solid fa-copy"></i> Copy Key</button>
+          <button class="mini-btn" style="background:#a855f7;" id="copyPythonSnippetBtn"><i class="fa-solid fa-code"></i> Copy Python Loader</button>
+        </div>
+        <div style="font-size:11px; color:#94a3b8; line-height:1.5;">
+          Project ID: <b>ait-game-store</b> • Collection: <b>published_games</b><br>
+          Recognizes <b>game</b> vs <b>website</b> and fetches full <b>code</b> for your laptop Python AI.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Game / Website Modal -->
+  <div class="modal" id="createGameModal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeCreateGameModal">&times;</span>
+      <h3 style="color: var(--accent-color); margin-bottom: 10px;">Create & Publish</h3>
+      <input type="text" id="newGameTitle" placeholder="Name">
+      <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin:6px 0;">
+        <input type="checkbox" id="newItemIsGame" checked style="width:auto; margin:0;">
+        <span>Game (Uncheck to publish as Website)</span>
+      </label>
+      <textarea id="singleGameCode" rows="6" placeholder="Paste HTML/CSS/JS code here..."></textarea>
+      <div style="display: flex; gap: 10px; margin-top: 10px;">
+        <button class="create-nav-btn" style="flex:1;" id="previewCreatedGame">Preview</button>
+        <button class="create-nav-btn" style="flex:1; background:#22c55e;" id="submitPublishedGame">Publish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Downloads Modal (D) -->
+  <div class="modal" id="downloadsModal">
+    <div class="modal-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid var(--border-color); padding-bottom:6px;">
+        <h3 style="color: #a855f7; font-size:16px;"><i class="fa-solid fa-download"></i> Downloaded Items</h3>
+        <span class="close-btn" id="closeDownloadsModal" style="position:static; font-size:20px; background:none; width:auto; height:auto;">&times;</span>
+      </div>
+      <div id="downloadsContainer">
+        <p style="text-align:center; color:#94a3b8; padding:15px;">No downloaded items yet!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-container">
+    <input type="text" class="search-box" id="searchBox" placeholder="Search Games & Websites...">
+    <button class="random-btn" id="randomGameBtn" title="Play Random">
+      <i class="fa-solid fa-dice"></i>
+    </button>
+  </div>
+
+  <main class="games-grid" id="gamesContainer">
+    <div class="loading-container">
+      <div class="spinner"></div>
+      Loading...
+    </div>
+  </main>
+
+  <div id="gameModal" style="display: none;">
+    <div class="game-player-content">
+      <span class="close-btn" id="closeGameModal">&times;</span>
+      <iframe id="gameFrame" class="smooth-iframe" src="about:blank"></iframe>
+    </div>
+  </div>
+
+  <a href="https://wa.me/917558961843" target="_blank" class="whatsapp-btn" title="Contact on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+  <script>
+    // Touch & Open Vibration Feedback
+    function triggerVibration(ms = 12) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(ms); } catch (_) {}
+      }
+    }
+    document.addEventListener('pointerdown', () => triggerVibration(12), { passive: true });
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCXMAdXRsyubfJFZRUoXYoYjBWjBZd7VxE",
+      authDomain: "ait-game-store.firebaseapp.com",
+      projectId: "ait-game-store",
+      storageBucket: "ait-game-store.firebasestorage.app",
+      messagingSenderId: "146438462272",
+      appId: "1:146438462272:web:92a9cea7d1383f650d78a5"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // =========================================================================
+    // API MODAL (CODE: 2012) FOR PYTHON AI ON LAPTOP
+    // =========================================================================
+    const apiModal = document.getElementById('apiModal');
+    document.getElementById('openApiModalBtn').onclick = () => {
+      document.getElementById('apiCodeInput').value = '';
+      apiModal.style.display = 'flex';
+    };
+    document.getElementById('closeApiModalBtn').onclick = () => {
+      apiModal.style.display = 'none';
+    };
+
+    function buildPythonAiKey() {
+      const payload = {
+        project: "ait-game-store",
+        collection: "published_games",
+        apiKey: firebaseConfig.apiKey,
+        authCode: "2012",
+        capabilities: ["detect_game_or_website", "fetch_code"]
+      };
+      return "AIT_PY_AI_" + btoa(JSON.stringify(payload));
+    }
+
+    document.getElementById('unlockApiKeyBtn').onclick = () => {
+      const entered = document.getElementById('apiCodeInput').value.trim();
+      if (entered !== "2012") {
+        alert("Wrong code! Enter 2012.");
+        return;
+      }
+      const keyStr = buildPythonAiKey();
+      document.getElementById('generatedApiKeyText').innerText = keyStr;
+      document.getElementById('apiKeyResultBox').style.display = 'block';
+      triggerVibration(25);
+      showToast("Python AI API Key generated! 🔑");
+    };
+
+    document.getElementById('copyApiKeyBtn').onclick = () => {
+      const k = document.getElementById('generatedApiKeyText').innerText.trim();
+      if (!k) return;
+      navigator.clipboard.writeText(k).then(() => showToast("API Key copied!"));
+    };
+
+    document.getElementById('copyPythonSnippetBtn').onclick = () => {
+      const k = document.getElementById('generatedApiKeyText').innerText.trim();
+      if (!k) return;
+      const pyCode = `import base64, json, requests
+
+API_KEY = "${k}"
+raw = json.loads(base64.b64decode(API_KEY.replace("AIT_PY_AI_", "")).decode())
+url = f"https://firestore.googleapis.com/v1/projects/{raw['project']}/databases/(default)/documents/{raw['collection']}?key={raw['apiKey']}"
+
+docs = requests.get(url).json().get("documents", [])
+for d in docs:
+    f = d.get("fields", {})
+    title = f.get("title", {}).get("stringValue", "Untitled")
+    cat = f.get("category", {}).get("stringValue")
+    if not cat:
+        is_g = f.get("isGame", {}).get("booleanValue", True)
+        cat = "game" if is_g else "website"
+    code = f.get("code", {}).get("stringValue", "")
+    print(f"[{cat.upper()}] {title} -> code length: {len(code)}")
+`;
+      navigator.clipboard.writeText(pyCode).then(() => showToast("Python AI loader copied!"));
+    };
+
+    // =========================================================================
+    // CATEGORY FILTER (ALL / GAME / WEBSITE), TOTAL COUNT & GAMES GRID
+    // =========================================================================
+    let currentCategory = 'all';
+    let gamesList = [];
+    const totalCountBadge = document.getElementById('visitorCount');
+
+    function updateTotalItemsCount(count) {
+      totalCountBadge.innerText = `Items: ${count}`;
+    }
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.cat;
+        renderFilteredGames();
+      });
+    });
+
+    function getItemCategory(item) {
+      if (item.category === 'website' || item.isGame === false) return 'website';
+      return 'game';
+    }
+
+    function renderFilteredGames() {
+      const query = document.getElementById('searchBox').value.toLowerCase();
+      document.querySelectorAll('.game-card').forEach(card => {
+        const title = card.querySelector('.game-title').innerText.toLowerCase();
+        const cat = card.dataset.category;
+        const catMatch = (currentCategory === 'all') || (cat === currentCategory);
+        const searchMatch = title.includes(query);
+        card.style.display = (catMatch && searchMatch) ? 'flex' : 'none';
+      });
+    }
+
+    const gamesContainer = document.getElementById('gamesContainer');
+    db.collection("published_games").orderBy("timestamp", "desc").onSnapshot((snapshot) => {
+      const frag = document.createDocumentFragment();
+      gamesList = [];
+      updateTotalItemsCount(snapshot.size);
+
+      if (snapshot.empty) {
+        gamesContainer.innerHTML = "<p style='grid-column: 1/-1; text-align:center; padding:20px; color:#94a3b8;'>No items found!</p>";
+        return;
+      }
+      snapshot.forEach((doc) => {
+        const game = doc.data();
+        game.id = doc.id;
+        gamesList.push(game);
+        const isStar = game.isStar || false;
+        const cat = getItemCategory(game);
+        const isWeb = cat === 'website';
+        const label = isWeb ? 'Website' : 'Game';
+
+        const gameCard = document.createElement('div');
+        gameCard.className = `game-card ${isStar ? 'star-game' : ''}`;
+        gameCard.dataset.category = cat;
+        gameCard.innerHTML = `
+          ${isStar ? '<div class="star-badge"><i class="fa-solid fa-star"></i></div>' : ''}
+          <div class="menu-dots" onclick="toggleMenu(event, '${doc.id}')"><i class="fa-solid fa-ellipsis-vertical"></i></div>
+          <div class="dropdown-menu" id="menu-${doc.id}">
+            <div class="dropdown-item" onclick="previewGame('${doc.id}')"><i class="fa-solid fa-eye"></i> P (Preview)</div>
+            <div class="dropdown-item" onclick="copyGameLink('${game.title}', '${doc.id}')"><i class="fa-solid fa-link"></i> Copy Link</div>
+            <div class="dropdown-item" onclick="downloadGameLocally('${doc.id}', '${game.title}')"><i class="fa-solid fa-download"></i> D (Download)</div>
+          </div>
+          <span class="type-pill ${isWeb ? 'website-pill' : ''}">${label}</span>
+          <div class="card-icon ${isWeb ? 'website-icon' : ''}">
+            <i class="fa-solid ${isWeb ? 'fa-globe' : 'fa-gamepad'}"></i>
+          </div>
+          <div class="game-title">${game.title}</div>
+          <button class="play-btn" onclick="openGame('${doc.id}')">${isWeb ? 'Open' : 'Play Now'}</button>
+        `;
+        frag.appendChild(gameCard);
+      });
+
+      gamesContainer.innerHTML = '';
+      gamesContainer.appendChild(frag);
+      renderFilteredGames();
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const targetGameId = urlParams.get('game');
+      if (targetGameId) { setTimeout(() => { openGame(targetGameId); }, 400); }
+    });
+
+    document.getElementById('searchBox').addEventListener('input', renderFilteredGames);
+
+    // Create Modal
+    const createGameModal = document.getElementById('createGameModal');
+    document.getElementById('openCreateGameModal').onclick = () => createGameModal.style.display = 'flex';
+    document.getElementById('closeCreateGameModal').onclick = () => createGameModal.style.display = 'none';
+    document.getElementById('previewCreatedGame').onclick = () => {
+      const code = document.getElementById('singleGameCode').value;
+      if (!code) return alert("Enter code!");
+      triggerVibration(35);
+      document.getElementById('gameModal').style.display = 'block';
+      const doc = document.getElementById('gameFrame').contentWindow.document;
+      doc.open(); doc.write(code); doc.close();
+    };
+    document.getElementById('submitPublishedGame').onclick = () => {
+      const title = document.getElementById('newGameTitle').value.trim();
+      const code = document.getElementById('singleGameCode').value;
+      const isGame = document.getElementById('newItemIsGame').checked;
+      if (!title || !code) return alert("Fill title and code!");
+      db.collection("published_games").add({
+        title, code, isStar: false, isGame, category: isGame ? 'game' : 'website',
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      }).then(() => {
+        alert("Published!");
+        createGameModal.style.display = 'none';
+        document.getElementById('newGameTitle').value = '';
+        document.getElementById('singleGameCode').value = '';
+      });
+    };
+
+    // Theme, Downloads, Offline & Player
+    const offlineScreen = document.getElementById('offlineScreen');
+    function updateOnlineStatus() {
+      if (navigator.onLine) offlineScreen.style.display = 'none';
+      else { offlineScreen.style.display = 'flex'; renderOfflineDownloads(); }
+    }
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+    updateOnlineStatus();
+
+    const themeBtn = document.getElementById('themeBtn');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    function setTheme(isLight) {
+      document.body.classList.toggle('light-theme', isLight);
+      themeBtn.classList.toggle('active', !isLight);
+    }
+    setTheme(!prefersDark.matches);
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light-theme');
+      themeBtn.classList.toggle('active');
+    });
+
+    const downloadsModal = document.getElementById('downloadsModal');
+    document.getElementById('openDownloadsModal').onclick = () => { renderDownloadsList(); downloadsModal.style.display = 'flex'; };
+    document.getElementById('closeDownloadsModal').onclick = () => downloadsModal.style.display = 'none';
+
+    function showToast(msg) {
+      const toast = document.getElementById('downloadToast');
+      document.getElementById('toastMsg').innerText = msg;
+      toast.style.display = 'flex';
+      setTimeout(() => { toast.style.display = 'none'; }, 2400);
+    }
+
+    function downloadGameLocally(id, title) {
+      const g = gamesList.find(x => x.id === id);
+      if (!g) return;
+      const dl = JSON.parse(localStorage.getItem('ait_downloaded_games') || '{}');
+      dl[id] = { id: g.id, title: g.title, code: g.code };
+      localStorage.setItem('ait_downloaded_games', JSON.stringify(dl));
+      showToast(`"${title}" saved offline! 📥`);
+    }
+
+    function renderDownloadsList() {
+      const c = document.getElementById('downloadsContainer');
+      const dl = JSON.parse(localStorage.getItem('ait_downloaded_games') || '{}');
+      const keys = Object.keys(dl);
+      if (!keys.length) { c.innerHTML = "<p style='text-align:center;color:#94a3b8;padding:15px;'>No downloads yet!</p>"; return; }
+      c.innerHTML = '';
+      keys.forEach(k => {
+        const g = dl[k];
+        const row = document.createElement('div');
+        row.style.cssText = "display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--bg-color);margin-bottom:6px;border-radius:6px;border:1px solid var(--border-color);font-size:13px;";
+        row.innerHTML = `<span>🎮 ${g.title}</span><div style="display:flex;gap:6px;"><button class="create-nav-btn" style="padding:3px 8px;font-size:11px;" onclick="openDownloadedGame('${g.id}')">Play</button><button style="background:#ef4444;border:none;color:#fff;padding:3px 6px;border-radius:4px;cursor:pointer;" onclick="removeDownload('${g.id}')">🗑️</button></div>`;
+        c.appendChild(row);
+      });
+    }
+
+    function renderOfflineDownloads() {
+      const c = document.getElementById('offlineGamesContainer');
+      const dl = JSON.parse(localStorage.getItem('ait_downloaded_games') || '{}');
+      const keys = Object.keys(dl);
+      if (!keys.length) { c.innerHTML = "<p style='grid-column:1/-1;color:#94a3b8;'>No offline items!</p>"; return; }
+      c.innerHTML = '';
+      keys.forEach(k => {
+        const g = dl[k];
+        const card = document.createElement('div');
+        card.className = 'game-card';
+        card.innerHTML = `<div class="game-title">${g.title}</div><button class="play-btn" onclick="openDownloadedGame('${g.id}')">Play Offline</button>`;
+        c.appendChild(card);
+      });
+    }
+
+    function removeDownload(id) {
+      const dl = JSON.parse(localStorage.getItem('ait_downloaded_games') || '{}');
+      delete dl[id];
+      localStorage.setItem('ait_downloaded_games', JSON.stringify(dl));
+      renderDownloadsList();
+    }
+
+    function openDownloadedGame(id) {
+      downloadsModal.style.display = 'none';
+      offlineScreen.style.display = 'none';
+      const dl = JSON.parse(localStorage.getItem('ait_downloaded_games') || '{}');
+      if (dl[id]) {
+        triggerVibration(35);
+        document.getElementById('gameModal').style.display = 'block';
+        const doc = document.getElementById('gameFrame').contentWindow.document;
+        doc.open(); doc.write(dl[id].code); doc.close();
+      }
+    }
+
+    function copyGameLink(title, id) {
+      navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?game=${id}`).then(() => {
+        showToast(`Link for "${title}" copied! 🔗`);
+      });
+    }
+
+    const adminLogo = document.getElementById('adminLogo');
+    let pressTimer;
+    ['touchstart', 'mousedown'].forEach(ev => adminLogo.addEventListener(ev, () => {
+      pressTimer = setTimeout(() => { window.location.href = "https://arafath-ait.github.io/login-website/"; }, 3000);
+    }));
+    ['touchend', 'mouseup'].forEach(ev => adminLogo.addEventListener(ev, () => clearTimeout(pressTimer)));
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('menu-dots')) {
+        document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('show'));
+      }
+    });
+
+    function toggleMenu(event, id) {
+      event.stopPropagation();
+      document.querySelectorAll('.dropdown-menu').forEach(m => { if (m.id !== `menu-${id}`) m.classList.remove('show'); });
+      const el = document.getElementById(`menu-${id}`);
+      if (el) el.classList.toggle('show');
+    }
+
+    function previewGame(id) { openGame(id); }
+
+    document.getElementById('randomGameBtn').onclick = () => {
+      const visible = gamesList.filter(g => currentCategory === 'all' || getItemCategory(g) === currentCategory);
+      if (!visible.length) return alert("No items available!");
+      openGame(visible[Math.floor(Math.random() * visible.length)].id);
+    };
+
+    const gameModal = document.getElementById('gameModal');
+    const gameFrame = document.getElementById('gameFrame');
+    document.getElementById('closeGameModal').onclick = () => {
+      triggerVibration(15);
+      gameModal.style.display = 'none';
+      gameFrame.src = 'about:blank';
+      window.history.replaceState({}, document.title, window.location.pathname);
+    };
+
+    function openGame(id) {
+      const g = gamesList.find(x => x.id === id);
+      if (g) {
+        triggerVibration(35);
+        gameModal.style.display = 'flex';
+        const doc = gameFrame.contentWindow.document;
+        doc.open(); doc.write(g.code); doc.close();
+      }
+    }
+  </script>
+</body>
+</html>
